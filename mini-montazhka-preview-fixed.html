@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15120e">
+  <title>Мини-монтажка · Spark Lab</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html { background: #15120e; }
+    body { margin: 0; background: #15120e; color: #faf4e9; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .page-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+      border-bottom: 1px solid #6c513d;
+      background: rgba(21, 18, 14, .96);
+      backdrop-filter: blur(14px);
+    }
+    .page-nav a {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border: 1px solid #b68b65;
+      border-radius: 999px;
+      color: #211710;
+      background: #f0ae78;
+      font-weight: 750;
+      text-decoration: none;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .page-nav a:focus-visible { outline: 3px solid #f8d3ad; outline-offset: 3px; }
+    .page-nav .label { margin-left: auto; color: #d5c5b0; font-size: 13px; }
+    #tool-frame {
+      display: block;
+      width: 100%;
+      min-height: calc(100vh - 54px);
+      border: 0;
+    }
+    @media (max-width: 430px) {
+      .page-nav { min-height: 50px; padding-left: 10px; padding-right: 10px; }
+      .page-nav a { min-height: 36px; padding: 7px 12px; font-size: 14px; }
+      .page-nav .label { font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="page-nav" aria-label="Навигация монтажки">
+    <a href="https://spark-hub-preview-nvnoh5p9q-maks-c54e.vercel.app/?view=studio">← В Студию</a>
+    <span class="label">Мини-монтажка</span>
+  </nav>
+  <iframe id="tool-frame" src="./mini-montazhka-preview.html" title="Мини-монтажка"></iframe>
+  <script>
+    (() => {
+      const frame = document.querySelector('#tool-frame');
+      const injectedStyle = `
+        @media (max-width: 899px) {
+          #pvc { height: min(520px, calc(100vw * 1.7778)) !important; }
+        }
+      `;
+
+      const resize = () => {
+        const doc = frame.contentDocument;
+        if (!doc) return;
+        frame.style.height = `${Math.max(doc.documentElement.scrollHeight, window.innerHeight - 54)}px`;
+      };
+
+      frame.addEventListener('load', () => {
+        const doc = frame.contentDocument;
+        if (!doc) return;
+        const style = doc.createElement('style');
+        style.textContent = injectedStyle;
+        doc.head.append(style);
+        new ResizeObserver(resize).observe(doc.documentElement);
+        resize();
+      });
+      window.addEventListener('resize', resize, { passive: true });
+    })();
+  </script>
+</body>
+</html>
